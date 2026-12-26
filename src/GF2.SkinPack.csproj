@@ -1,18 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
     <AssemblyName>GF2.SkinPack</AssemblyName>
     <RootNamespace>GF2.SkinPack</RootNamespace>
-    <Version>1.0.0</Version>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.4.0</Version>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <!-- References the DLLs of the SPT 5.0 Bleeding Edge install (SPT_Runtime). Set SptRuntime to your own path to rebuild. -->
+  <PropertyGroup>
+    <SptRuntime Condition="'$(SptRuntime)'==''">C:\Games\SPT-5.0-BE\SPT_Runtime</SptRuntime>
   </PropertyGroup>
   <ItemGroup>
-    <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <Reference Include="SPTarkov.Server.Core"><HintPath>../refs/SPTarkov.Server.Core.dll</HintPath></Reference>
-    <Reference Include="SPTarkov.DI"><HintPath>../refs/SPTarkov.DI.dll</HintPath></Reference>
-    <Reference Include="SPTarkov.Common"><HintPath>../refs/SPTarkov.Common.dll</HintPath></Reference>
-    <Reference Include="SemanticVersioning"><HintPath>../refs/SemanticVersioning.dll</HintPath></Reference>
-    <Reference Include="WTTServerCommonLib"><HintPath>../refs/WTTServerCommonLib.dll</HintPath></Reference>
+    <Reference Include="SPTarkov.Server.Core"><HintPath>$(SptRuntime)\SPTarkov.Server.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SPTarkov.DI"><HintPath>$(SptRuntime)\SPTarkov.DI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SPTarkov.Common"><HintPath>$(SptRuntime)\SPTarkov.Common.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SemanticVersioning"><HintPath>$(SptRuntime)\SemanticVersioning.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>
