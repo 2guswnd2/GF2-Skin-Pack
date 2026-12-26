@@ -1,41 +1,34 @@
 # GF2 Skin Pack
 
-Character appearance pack for SPT 4.1.6. Release preparation is in progress.
+Character appearance pack for SPT 5.0 with hair and cloth physics.
 
-## Source status
+This repository holds the source code of version 1.4.0. The game bundles, configuration
+data, icons, and physics data files are included in the release archive, not here.
 
-This source was recovered from the original development chat, including the
-later loader-priority correction. It successfully compiled in a local check
-against SPT 4.1.0 and WTT CommonLib 3.0.5 references, with four nullability warnings.
-That check used a separate build project. Equivalence with the existing gameplay-tested
-distribution DLL has not yet been established. The portable project in this
-repository still needs a fresh build check with the reference files below.
+| Folder | Builds | Installed to |
+|---|---|---|
+| `src` | `GF2.SkinPack.dll` (server mod) | `SPT_Runtime/user/mods/GF2 Skin Pack` |
+| `physics` | `GF2.SkinPhysics.dll` (client plugin) | `BepInEx/plugins/GF2SkinPhysics` |
+
+Both declare the GUID `com.gf2.skinpack` and version `1.4.0`.
 
 ## Build
 
 1. Install the .NET 10 SDK.
-2. Create a `refs` folder alongside `src`.
-3. Copy these reference assemblies from the versions used to develop/test the mod:
-   - SPTarkov.Server.Core.dll
-   - SPTarkov.DI.dll
-   - SPTarkov.Common.dll
-   - SemanticVersioning.dll
-   - WTTServerCommonLib.dll
-4. Run `dotnet build src/GF2.SkinPack.csproj -c Release`.
-5. The output is `src/bin/Release/net10.0/GF2.SkinPack.dll`.
+2. Have an SPT 5.0 installation that has been started at least once, so that `BepInEx/interop` exists.
+3. Build both projects, using the path of your own SPT folder:
 
-The original development environment used an assembly named WTTServerCommonLib.dll.
-The NuGet package may instead supply WTT-ServerCommonLib.dll; when using that
-package, update the reference Include/HintPath to its actual assembly name/path.
-Use the runtime-compatible assembly and test the resulting DLL before distribution.
-Reference binaries are not included here. The game bundles and configuration data
-are also not included in this source-only upload.
+```
+dotnet build src/GF2.SkinPack.csproj -c Release -p:SptRuntime="C:\SPT\SPT_Runtime"
+dotnet build physics/GF2.SkinPhysics.csproj -c Release -p:GameDir="C:\SPT"
+```
 
-## Runtime dependency
+The DLLs are written to `bin/Release/net10.0` inside each project folder. Nothing is copied into the game.
+Reference binaries are not included here.
 
-WTT - CommonLib. Recovered metadata declares `~3.0.0`; the precise version used
-in gameplay testing is still being confirmed. SPT compatibility metadata declares
-`~4.1.0`, while gameplay testing reported by the author was on SPT 4.1.6.
+## Runtime dependencies
+
+None besides SPT 5.0.x.
 
 ## Credits and asset rights
 
@@ -43,7 +36,5 @@ MICA Team / Sunborn — Girls' Frontline and Girls' Frontline 2 characters and a
 according to the author's source information. Local original-model documentation
 also credits DesmondChan for rigging/fixes; per-model attribution is being checked.
 
-Model redistribution terms remain under review. The `MIT` string in recovered
-code metadata is not a license grant for third-party models, textures, or voices.
-No third-party asset license is granted by this repository. Final code and asset
-license documentation will be added after verification.
+The MIT License in `LICENSE` applies only to the original code. No license is granted by
+this repository for third-party models, textures, or other assets.
